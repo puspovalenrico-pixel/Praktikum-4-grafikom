@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Praktikum 4 - Interaktif WebGL</title>
+</head>
+<body>
+NAMA : G. Puspo valenrico P </body><br>
+NPM : 2513025074 </body><br>
+
+<canvas id="glCanvas" width="400" height="300"></canvas>
+<script>
+let canvas = document.getElementById("glCanvas");
+let gl = canvas.getContext("webgl");
+
+if (!gl) {
+    alert("WebGL tidak tersedia di browser ini.");
+}
+
+let colors = [
+    [1.0, 0.0, 0.0, 1.0], 
+    [0.0, 1.0, 0.0, 1.0], 
+    [0.0, 0.0, 1.0, 1.0], 
+    [1.0, 1.0, 0.0, 1.0], 
+    [1.0, 0.0, 1.0, 1.0]  
+];
+
+let index = 0;
+
+function render(){
+    gl.clearColor(...colors[index]);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+}
+render();
+
+canvas.addEventListener("click", function() {
+    index = (index + 1) % colors.length;
+    render();
+});
+</script>
+
+</body>
+</html>
